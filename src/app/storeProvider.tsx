@@ -1,18 +1,23 @@
+"use client";
 
-
-'use client'
-import { AppStore, makeStore } from '@/redux/store'
-import { useState } from 'react'
-import { Provider } from 'react-redux'
-
+import { useEffect, useState } from "react";
+import { Provider } from "react-redux";
+import { makeStore, AppStore } from "@/redux/store";
 
 export default function StoreProvider({
-  children
+  children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  // Create the store instance the first time this renders
-  const [store] = useState<AppStore>(makeStore)
+  const [store, setStore] = useState<AppStore | null>(null);
 
-  return <Provider store={store}>{children}</Provider>
+  useEffect(() => {
+    setStore(makeStore());
+  }, []);
+
+  if (!store) {
+    return <div className="p-6">Loading...</div>;
+  }
+
+  return <Provider store={store}>{children}</Provider>;
 }

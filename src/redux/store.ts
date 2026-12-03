@@ -5,14 +5,24 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { counterSlice } from './features/counter/counterSlide'
 import { cartSlice } from './features/cart/cardSlice'
+import { ecommerceApi } from './services/ecommerce'
+import { productDataTableApi } from './services/productDataTable'
+
 
 export const makeStore = () => {
     return configureStore({
         reducer: {
             [counterSlice.reducerPath]: counterSlice.reducer,
-            [cartSlice.reducerPath] : cartSlice.reducer
+            [cartSlice.reducerPath] : cartSlice.reducer,
+            [ecommerceApi.reducerPath]: ecommerceApi.reducer,
+            [productDataTableApi.reducerPath]: productDataTableApi.reducer,
         },
-        devTools: false
+        // middleware
+         middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(
+        ecommerceApi.middleware,
+        productDataTableApi.middleware
+    ),
     })
 }
 
